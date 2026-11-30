@@ -19,6 +19,7 @@ __pycache__/
 /documentation
 *.jsonl
 *.json
+!ball_3d_analysis/tests/golden/*
 
 # Latex documents
 *.aux

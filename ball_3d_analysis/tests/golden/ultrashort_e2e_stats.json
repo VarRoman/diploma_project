@@ -1,0 +1,59 @@
+{
+  "source": "runs/training_models/models/main_model_april.pt_tracks.jsonl",
+  "video": "/home/var-roman/Desktop/my_projects/diploma_project/ball_3d_analysis/scripts/Japan_vs_Poland_ultrashort.mp4",
+  "fps": 50.0,
+  "dt": 0.02,
+  "frames_total": 1135,
+  "frames_confirmed": 879,
+  "frames_valid_inplay": 571,
+  "coverage_confirmed": 0.7744493392070485,
+  "coverage_valid": 0.5030837004405286,
+  "unique_tracks": 4,
+  "time_near_s": 7.12,
+  "time_far_s": 4.3,
+  "time_near_pct": 0.6234676007005254,
+  "time_far_pct": 0.37653239929947463,
+  "speed_mean_ms": 10.562540516993389,
+  "speed_median_ms": 9.030475933161448,
+  "speed_max_ms": 31.064561727384213,
+  "speed_p95_ms": 25.360300526612775,
+  "speed_mean_kmh": 38.0251458611762,
+  "speed_max_kmh": 111.83242221858316,
+  "speed_max_frame": 685,
+  "height_mean_m": 2.990406993451752,
+  "height_max_m": 4.99598283024096,
+  "height_max_frame": 715,
+  "frames_above_net": 417,
+  "net_crossings": 12,
+  "rallies": [
+    {
+      "tid": 2,
+      "frame_start": 89,
+      "frame_end": 322,
+      "duration_s": 4.2,
+      "z_min": -1.459465603522178,
+      "z_max": 15.112342888782052,
+      "max_speed_ms": 19.22262848717336
+    },
+    {
+      "tid": 4,
+      "frame_start": 521,
+      "frame_end": 715,
+      "duration_s": 2.18,
+      "z_min": 0.7044278390599864,
+      "z_max": 19.787115675945415,
+      "max_speed_ms": 31.064561727384213
+    },
+    {
+      "tid": 5,
+      "frame_start": 810,
+      "frame_end": 1110,
+      "duration_s": 4.98,
+      "z_min": 3.451718553299139,
+      "z_max": 16.411664319588372,
+      "max_speed_ms": 30.46458933491544
+    }
+  ],
+  "rally_count": 3,
+  "ball_path_length_m": 193.99005860393402
+}

@@ -1,10 +1,5 @@
 import cv2
 import numpy as np
-import torch as t
-import torchvision
-import torchaudio
-import albumentations as A
-from ultralytics import YOLO
 
 # Reference calibration correspondences: the four court corners.
 # Court is 9 m wide x 18 m long; world coordinates are in metres.
