@@ -19,7 +19,8 @@
 #     [t_end]    segment end, seconds (default: to the end)
 #
 #  Environment variables (optional):
-#     PY      python interpreter    (default: conda env Volleyball_diploma)
+#     PY      python interpreter    (default: `python` з активного середовища —
+#             спершу `conda activate Volleyball_diploma`)
 #     MODEL   YOLO26 .pt weights    (default: main_model_april.pt)
 #     TRAIL   overlay trail length  (default: 25)
 #     NO_OVERLAY=1  skip the overlay render (tracking + statistics only)
@@ -36,12 +37,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"          # ball_3d_analysis/
 cd "$ROOT"
 
-VIDEO="$1"
+# Абсолютний шлях до відео рахуємо ДО `cd "$ROOT"` нижче — інакше відносний
+# шлях, переданий з кореня репозиторію (data/videos/x.mp4), перестає існувати.
+VIDEO="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
 NAME="${2:-$(basename "${VIDEO%.*}")}"
 T_START="${3:-0}"
 T_END="${4:-}"
 
-PY="${PY:-$HOME/miniconda3/envs/Volleyball_diploma/bin/python3}"
+PY="${PY:-python}"
 MODEL="${MODEL:-../training_models/models/main_model_april.pt}"
 TRAIL="${TRAIL:-25}"
 

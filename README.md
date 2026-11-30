@@ -92,7 +92,7 @@ The project features a fully automated bash script that encapsulates the entire 
 
 Make sure you have your trained weights (main_model_april.pt) placed in the training_models/models/ directory, then run:
 ```
-bash scripts/run_pipeline.sh path/to/your/video.mp4 my_experiment
+bash ball_3d_analysis/scripts/run_pipeline.sh path/to/your/video.mp4 my_experiment
 ```
 
 This will process the video and generate the output artifacts (3D tracks, statistics JSON, and the rendered overlay video) inside the runs/ directory.

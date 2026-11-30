@@ -12,7 +12,11 @@ from ultralytics import YOLO
 import albumentations as A
 
 
-main_model = YOLO('../parsing_datasets_scripts/yolo26m.pt')
+ROOT = Path(__file__).resolve().parents[1]
+DATA_YAML = ROOT / 'data' / 'main_data.yaml'
+BASE_WEIGHTS = ROOT / 'parsing_datasets_scripts' / 'yolo26m.pt'
+
+main_model = YOLO(str(BASE_WEIGHTS))
 
 custom_transforms = [
     A.MotionBlur(blur_limit=(7, 15), p=0.4),
@@ -24,13 +28,11 @@ custom_transforms = [
                          val_shift_limit=20, p=0.3),
 ]
 
-# Purely for server training
-main_model.train(data='/workspace/diploma_project/data/server_data.yaml',
+main_model.train(data=str(DATA_YAML),
                  epochs=100, device='0', imgsz=640,
                  augmentations=custom_transforms, patience=20)
 
-metrics = main_model.val(data='/workspace/diploma_project/data'
-                              '/server_data.yaml', imgsz=640)
+metrics = main_model.val(data=str(DATA_YAML), imgsz=640)
 
 print(f"mAP50: {metrics.box.map50}")
 print(f"mAP50-95: {metrics.box.map}")

@@ -1,32 +1,29 @@
-train: [
-        /home/var-roman/Desktop/my_projects/diploma_project/data/volleyball_detection.yolo26_second/train/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/pasha_v1/train/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/Volleyball_5_extra/train/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/Volleyball_Tracker_v3/train/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/volleyball_v1_extra_2/train/images,
-#        /home/var-roman/Desktop/my_projects/diploma_project/data/rostik_v1/train/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/rostik_v2/train/images
-]
+train:
+  - volleyball_detection.yolo26_second/train/images
+  - pasha_v1/train/images
+  - Volleyball_5_extra/train/images
+  - Volleyball_Tracker_v3/train/images
+  - volleyball_v1_extra_2/train/images
+  # - rostik_v1/train/images
+  - rostik_v2/train/images
 
-val: [
-        /home/var-roman/Desktop/my_projects/diploma_project/data/volleyball_detection.yolo26_second/valid/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/pasha_v1/valid/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/Volleyball_5_extra/valid/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/Volleyball_Tracker_v3/valid/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/volleyball_v1_extra_2/valid/images,
-#        /home/var-roman/Desktop/my_projects/diploma_project/data/rostik_v1/valid/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/rostik_v2/valid/images
-]
+val:
+  - volleyball_detection.yolo26_second/valid/images
+  - pasha_v1/valid/images
+  - Volleyball_5_extra/valid/images
+  - Volleyball_Tracker_v3/valid/images
+  - volleyball_v1_extra_2/valid/images
+  # - rostik_v1/valid/images
+  - rostik_v2/valid/images
 
-test: [
-        /home/var-roman/Desktop/my_projects/diploma_project/data/volleyball_detection.yolo26_second/test/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/pasha_v1/test/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/Volleyball_5_extra/test/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/Volleyball_Tracker_v3/test/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/volleyball_v1_extra_2/test/images,
-#        /home/var-roman/Desktop/my_projects/diploma_project/data/rostik_v1/test/images,
-        /home/var-roman/Desktop/my_projects/diploma_project/data/rostik_v2/test/images
-]
+test:
+  - volleyball_detection.yolo26_second/test/images
+  - pasha_v1/test/images
+  - Volleyball_5_extra/test/images
+  # - Volleyball_Tracker_v3/test/images   (у цьому датасеті немає test-спліту)
+  - volleyball_v1_extra_2/test/images
+  # - rostik_v1/test/images
+  - rostik_v2/test/images
 
 nc: 1
 names: ['volleyball']
