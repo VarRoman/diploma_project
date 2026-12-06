@@ -41,7 +41,7 @@ __pycache__/
 *.toc
 *.xdv
 *.sta
-/Latex_docs/out
+/docs/Latex_docs/out
 
 
 
@@ -228,5 +228,5 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 /ball_3d_analysis/overlays/
-/Latex_docs/specification.synctex.gz
-/Latex_docs/presentation/
+/docs/Latex_docs/specification.synctex.gz
+/docs/Latex_docs/presentation/
