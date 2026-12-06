@@ -19,7 +19,11 @@ __pycache__/
 /documentation
 *.jsonl
 *.json
-!ball_3d_analysis/tests/golden/*
+!tests/golden/*
+
+# local necessary dirs
+artifacts/
+models/
 
 # Latex documents
 *.aux
