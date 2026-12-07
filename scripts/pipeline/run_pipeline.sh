@@ -34,22 +34,23 @@ fi
 
 # --- Paths relative to the script root (scripts/..) -------------------------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"          # ball_3d_analysis/
+echo "$SCRIPT_DIR"
+ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"          # ball_3d_analysis/
 cd "$ROOT"
-
+echo "$ROOT"
 # Абсолютний шлях до відео рахуємо ДО `cd "$ROOT"` нижче — інакше відносний
 # шлях, переданий з кореня репозиторію (data/videos/x.mp4), перестає існувати.
-VIDEO="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+VIDEO="$1"
 NAME="${2:-$(basename "${VIDEO%.*}")}"
 T_START="${3:-0}"
 T_END="${4:-}"
 
 PY="${PY:-python}"
-MODEL="${MODEL:-../training_models/models/main_model_april.pt}"
+MODEL="${MODEL:-models/custom/main_model_april.pt}"
 TRAIL="${TRAIL:-25}"
 
-OUTDIR="runs"
-mkdir -p "$OUTDIR"
+OUTDIR="/home/var-roman/Desktop/my_projects/diploma_project/artifacts/runs"
+#mkdir -p "$OUTDIR"
 TRACKS="$OUTDIR/${NAME}_tracks.jsonl"
 STATS="$OUTDIR/${NAME}_stats.json"
 OVERLAY="$OUTDIR/${NAME}_overlay.mp4"
@@ -68,7 +69,7 @@ echo "============================================================"
 
 # --- Stage 1: detection + 3D tracking (locked config) -----------------------
 echo "[1/3] YOLO26 детекція + IMM/UKF 3D-трекінг ..."
-"$PY" scripts/run_segment.py \
+"$PY" scripts/pipeline/run_segment.py \
   --video "$VIDEO" \
   --model "$MODEL" \
   "${TIME_ARGS[@]}" \
@@ -87,14 +88,14 @@ echo "[1/3] YOLO26 детекція + IMM/UKF 3D-трекінг ..."
 
 # --- Stage 2: game statistics -----------------------------------------------
 echo "[2/3] Просторово-часова статистика ..."
-"$PY" scripts/compute_statistics.py --jsonl "$TRACKS" --out_json "$STATS"
+"$PY" scripts/pipeline/compute_statistics.py --jsonl "$TRACKS" --out_json "$STATS"
 
 # --- Stage 3: overlay visualisation -----------------------------------------
 if [[ "${NO_OVERLAY:-0}" == "1" ]]; then
   echo "[3/3] Оверлей пропущено (NO_OVERLAY=1)."
 else
   echo "[3/3] Рендер оверлею ..."
-  "$PY" scripts/overlay_tracks.py \
+  "$PY" scripts/visualization/overlay_tracks.py \
     --video "$VIDEO" --jsonl "$TRACKS" --out "$OVERLAY" --trail "$TRAIL"
 fi
 

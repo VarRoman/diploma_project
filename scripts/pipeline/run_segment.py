@@ -39,26 +39,15 @@ import sys
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
-
 import cv2
 import numpy as np
 
-# Імпорти з модулів проєкту. Будь-які локальні версії fx_*, hx,
-# measurement_transform, get_dynamic_transition_matrix заборонені — щоб
-# виключити розбіжності між скриптом і ядром фільтра.
-_SCRIPT_DIR = Path(__file__).resolve().parent
-_BALL_DIR = _SCRIPT_DIR.parent
-sys.path.insert(0, str(_BALL_DIR))
-
-from get_court_position_methods import (  # noqa: E402
+from ball_3d_analysis.geometry.court_position import (
     calibrate_camera,
     get_3d_position_with_cov,
 )
-from IMM_UKF import (  # noqa: E402
-    hx,
-)
-from IMMTracker import IMMTracker  # noqa: E402
-
+from ball_3d_analysis.tracking.imm_ukf import hx
+from ball_3d_analysis.tracking.tracker import IMMTracker
 
 # ----------------------------------------------------------------------
 # Калібрувальні константи за замовчуванням (узгоджені з notebook'ом).

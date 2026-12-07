@@ -5,4 +5,5 @@ dependencies:
   - python=3.11
   - pip
   - pip:
+      - -c requirements.lock
       - -e .[detect,train,viz,dev]
