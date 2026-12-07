@@ -1,8 +1,9 @@
 from pathlib import Path
-# import optuna as opt
-from ultralytics import YOLO
+
 import albumentations as A
 
+# import optuna as opt
+from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_YAML = ROOT / 'data' / 'main_data.yaml'

@@ -36,13 +36,11 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import numpy as np
-
 import matplotlib
+import numpy as np
 
 matplotlib.use("Agg")  # без X-сервера — лише PNG.
 import matplotlib.pyplot as plt
-
 import plotly.graph_objects as go
 
 

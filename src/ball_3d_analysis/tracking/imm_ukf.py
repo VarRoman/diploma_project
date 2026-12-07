@@ -8,7 +8,7 @@ from scipy.stats import multivariate_normal
 from ball_3d_analysis.geometry.court_position import get_3d_position
 
 
-class UnscentedKalmanFilter(object):
+class UnscentedKalmanFilter:
     def __init__(self, name, dim_x, dim_z, dt, fx, hx, points, sqrt_fn=None,
             x_mean_fn=None, z_mean_fn=None, residual_x=None, residual_z=None):
         self.name = name
@@ -200,7 +200,7 @@ class UnscentedKalmanFilter(object):
             self._mahalanobis = np.sqrt(float(np.dot(np.dot(self.y.T, self.SI), self.y)))
         return self._mahalanobis
 
-class IMMEstimator(object):
+class IMMEstimator:
     """ Implements an Interacting Multiple-Model (IMM) estimator.
     :param filters: N-list consisting of filters in sequenced order
     :param mu: (N) array-like of float with mode probabilities for eache filter
@@ -347,7 +347,7 @@ class IMMEstimator(object):
         return self._mahalanobis
 
 
-class MerweScaledSigmaPoints(object):
+class MerweScaledSigmaPoints:
 
     """
     Generates sigma points and weights according to Van der Merwe's
@@ -435,8 +435,7 @@ class MerweScaledSigmaPoints(object):
         """
 
         if self.n != np.size(x):
-            raise ValueError("expected size(x) {}, but size is {}".format(
-                self.n, np.size(x)))
+            raise ValueError(f"expected size(x) {self.n}, but size is {np.size(x)}")
 
         n = self.n
 

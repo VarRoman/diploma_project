@@ -43,7 +43,6 @@ from itertools import product
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-
 _SCRIPT_DIR = Path(__file__).resolve().parent
 
 

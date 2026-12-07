@@ -61,7 +61,6 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
 
 # Реюзимо парсер JSONL + усі функції малювання з overlay_video.py.
-from visualize_segment import load_jsonl, pick_dominant_track  # noqa: E402
 from overlay_video import (  # noqa: E402
     color_for_track_id,
     draw_bbox,
@@ -71,6 +70,7 @@ from overlay_video import (  # noqa: E402
     project_3d_to_pixel,
     select_tracks_to_draw,
 )
+from visualize_segment import load_jsonl, pick_dominant_track  # noqa: E402
 
 
 # ----------------------------------------------------------------------

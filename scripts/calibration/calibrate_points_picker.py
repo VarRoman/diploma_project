@@ -33,6 +33,7 @@ Z — довжина (0..18 м), Y — вгору (підлога = 0). "Бли�
 Наприкінці робиться швидка оцінка f (sweep репроєкції) для миттєвого фідбеку.
 """
 from __future__ import annotations
+
 import argparse
 import json
 import sys

@@ -15,10 +15,14 @@ bbox (w_box, h_box) + conf, а не лише ширини.
 Так старий пайплайн працює без змін, а новий може читати h_box/conf.
 """
 from __future__ import annotations
-import argparse, json, sys
+
+import argparse
+import json
+import sys
 from pathlib import Path
-import numpy as np
+
 import cv2
+import numpy as np
 
 
 def main():

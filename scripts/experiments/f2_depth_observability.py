@@ -30,10 +30,10 @@ import numpy as np
 # важко, але це наш реальний код, тестуємо саме його.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from IMM_UKF import (  # noqa: E402
-    UnscentedKalmanFilter,
     MerweScaledSigmaPoints,
-    fx_ballistic,
     Q_discrete_white_noise,
+    UnscentedKalmanFilter,
+    fx_ballistic,
 )
 from scipy.linalg import block_diag  # noqa: E402
 

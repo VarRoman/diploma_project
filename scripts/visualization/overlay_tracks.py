@@ -27,13 +27,15 @@ import json
 import sys
 from pathlib import Path
 
-import numpy as np
 import cv2
+import numpy as np
 
 # self-contained calibration (same points as run_segment / the module)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from get_court_position_methods import (  # noqa: E402
-    calibrate_camera, pts_real_3d, pts_video_2d,
+    calibrate_camera,
+    pts_real_3d,
+    pts_video_2d,
 )
 
 COURT_X, COURT_Z, NET_H = 9.0, 18.0, 2.43

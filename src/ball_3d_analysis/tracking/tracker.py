@@ -839,19 +839,8 @@ class IMMTracker:
         active_tracks = []
         for track in self.tracks:
             # Delete a track that has not updated for too long.
-            if track.time_since_update > self.max_age:
-                track.state = 'Deleted'
-
-            # Defect 1: ghost track. Tentative (never confirmed) but already
-            # coasting past tentative_max_age frames -> noise spawn. Confirmed
-            # tracks are untouched.
-            elif (track.state == 'Tentative'
-                  and track.time_since_update > self.tentative_max_age):
-                track.state = 'Deleted'
-
-            # Defect 2: sub-floor coast. Only when the track has no measurement
-            # (coasting): with a detection y is measured and no clamp is needed.
-            elif (track.time_since_update > 0
+            if track.time_since_update > self.max_age or (track.state == 'Tentative'
+                  and track.time_since_update > self.tentative_max_age) or (track.time_since_update > 0
                   and track.imm.x[3] < self.floor_kill_y):
                 track.state = 'Deleted'
 

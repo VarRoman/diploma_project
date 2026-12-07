@@ -76,14 +76,13 @@ _SCRIPT_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(_SCRIPT_DIR))
 
 # Реюзимо інфраструктуру з overlay_video.py / live_view.py
-from visualize_segment import load_jsonl  # noqa: E402
+from live_view import FrameReader  # noqa: E402
 from overlay_video import (  # noqa: E402
     draw_bbox,
     load_calibration_from_header,
     project_3d_to_pixel,
 )
-from live_view import FrameReader  # noqa: E402
-
+from visualize_segment import load_jsonl  # noqa: E402
 
 BGR = Tuple[int, int, int]
 _GOLDEN = 0.61803398875
