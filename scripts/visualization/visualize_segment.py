@@ -42,7 +42,6 @@ import matplotlib
 
 matplotlib.use("Agg")  # без X-сервера — лише PNG.
 import matplotlib.pyplot as plt
-from matplotlib import colors as mcolors
 
 import plotly.graph_objects as go
 

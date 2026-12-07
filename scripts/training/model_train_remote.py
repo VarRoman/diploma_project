@@ -1,12 +1,4 @@
-import os
-import torch as t
-import torch.nn as nn
-import torch.nn.functional as F
 from pathlib import Path
-from torchvision import transforms
-from torchvision.transforms import Compose, ToTensor, PILToTensor, Resize
-from tqdm import tqdm
-import numpy as np
 # import optuna as opt
 from ultralytics import YOLO
 import albumentations as A

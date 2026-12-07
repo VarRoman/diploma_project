@@ -1,7 +1,7 @@
 import numpy as np
 from copy import deepcopy
-from scipy.linalg import cholesky, inv, expm, block_diag
-from get_court_position_methods import calibrate_camera, get_3d_position
+from scipy.linalg import cholesky, block_diag
+from get_court_position_methods import get_3d_position
 from scipy.stats import multivariate_normal
 import sys
 
