@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ball-3d-analysis"
+version = "1.0.0"
+description = "Computer Vision pipeline for volleyball tracking"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "opencv-python>=4.9",
+]
+
+[project.optional-dependencies]
+detect = ["ultralytics>=8.4"]
+train  = ["ultralytics>=8.4", "albumentations>=2.0"]
+viz    = ["matplotlib>=3.8", "plotly>=5"]
+dev    = ["pytest>=8.3", "ruff>=0.7"]
+
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ball_3d_analysis"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
