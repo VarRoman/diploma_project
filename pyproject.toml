@@ -25,3 +25,5 @@ packages = ["src/ball_3d_analysis"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["e2e: full pipeline with YOLO on video (slow; needs video, weights, GPU)"]
+addopts = "-m 'not e2e' --strict-markers"

@@ -34,10 +34,8 @@ fi
 
 # --- Paths relative to the script root (scripts/..) -------------------------
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-echo "$SCRIPT_DIR"
 ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"          # ball_3d_analysis/
 cd "$ROOT"
-echo "$ROOT"
 # Абсолютний шлях до відео рахуємо ДО `cd "$ROOT"` нижче — інакше відносний
 # шлях, переданий з кореня репозиторію (data/videos/x.mp4), перестає існувати.
 VIDEO="$1"
@@ -49,8 +47,8 @@ PY="${PY:-python}"
 MODEL="${MODEL:-models/custom/main_model_april.pt}"
 TRAIL="${TRAIL:-25}"
 
-OUTDIR="/home/var-roman/Desktop/my_projects/diploma_project/artifacts/runs"
-#mkdir -p "$OUTDIR"
+OUTDIR="${OUTDIR:-$ROOT/artifacts/runs}"
+mkdir -p "$OUTDIR"
 TRACKS="$OUTDIR/${NAME}_tracks.jsonl"
 STATS="$OUTDIR/${NAME}_stats.json"
 OVERLAY="$OUTDIR/${NAME}_overlay.mp4"
